@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model AdminUser {
+  id                 String  @id @default(cuid())
+  username           String  @unique
+  password           String?
+  name               String
+  role               String  // "super" | "branch"
+  branch             String?
+  mustChangePassword Boolean @default(false)
+}
+
+// Global key/value settings stored server-side (shared across all browsers).
+// Used for the SMTP mail configuration so the super admin sets it once.
+model Setting {
+  key   String @id
+  value String
+}
+
+model Announcement {
+  id        String  @id @default(cuid())
+  title     String
+  content   String
+  isActive  Boolean @default(true)
+  type      String  // "info" | "warning" | "success" | "error"
+  createdAt BigInt
+}
+
+model Student {
+  code          String    @id
+  name          String
+  dept          String
+  stage         String
+  branch        String
+  email         String?
+  sent          Boolean   @default(false)
+  lastSentAt    BigInt?
+  lastSendError String?
+  blocked       Boolean   @default(false)
+  batch         String?
+  verdict       String?
+  study         String    @default("صباحي")
+  
+  subjects      Subject[]
+}
+
+model Subject {
+  id      String  @id @default(cuid())
+  studentCode String
+  student Student @relation(fields: [studentCode], references: [code], onDelete: Cascade)
+  
+  sem     Int     // 1 | 2
+  name    String
+  code    String
+  score   Float
+  exam    Float
+  total   Float
+  result  String
+  notes   String?
+}

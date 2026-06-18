@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Restrict Tailwind v4 class-scanning to source files only.
+   Without this, leftover build artifacts (.next-*, build-cache/, tmp/) get
+   scanned and corrupted bytes leak into the generated CSS. */
+@source "../app/**/*.{ts,tsx,js,jsx}";
+@source "../components/**/*.{ts,tsx,js,jsx}";
+@source "../lib/**/*.{ts,tsx,js,jsx}";
+@source not "../.next*/**";
+@source not "../build-cache/**";
+@source not "../sessions/**";
+@source not "../tmp/**";
+@source not "../node_modules/**";
+
+:root {
+  --bg: #0B0F19;
+  --surface: #111827;
+  --card: #161D2F;
+  --card2: #1C2438;
+  --hover: #1E2A42;
+  --border: #1F2D45;
+  --border2: #263452;
+  --gold: #D4A843;
+  --gold-light: #E8C85A;
+  --gold-dark: #A07830;
+  --gold-g: rgba(212, 168, 67, 0.12);
+  --tp: #F1F5F9;
+  --ts: #94A3B8;
+  --tm: #475569;
+  --pass: #22C87A;
+  --pass-g: rgba(34, 200, 122, 0.1);
+  --fail: #EF4444;
+  --fail-g: rgba(239, 68, 68, 0.1);
+  --warn: #F59E0B;
+  --warn-g: rgba(245, 158, 11, 0.1);
+  --info: #3B82F6;
+  --info-g: rgba(59, 130, 246, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--tp);
+  direction: rtl;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+@keyframes spinAnim {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tickerAnim {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes tickerSingle {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes bounceAnim {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-12px) scale(1.05); }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg) translateX(var(--drift, 0px)); opacity: 0; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fadeIn { animation: fadeIn 0.35s ease; }
+.anim-pulse  { animation: pulse 2s infinite; }
+.anim-spin   { animation: spinAnim 0.7s linear infinite; }
+.anim-bounce { animation: bounceAnim 1s ease infinite alternate; }
+.anim-ticker { animation: tickerAnim 35s linear infinite; }
+.anim-ticker-single { animation: tickerSingle 20s linear infinite; }
+.anim-toast  { animation: toastIn 0.3s ease; }
+
+.ticker-wrap:hover .anim-ticker {
+  animation-play-state: paused;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #0B0F19;
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 4px 12px rgba(212, 168, 67, 0.25);
+}
+
+.gold-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(212, 168, 67, 0.35);
+}
+
+.gold-btn:active {
+  transform: translateY(0);
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  z-index: 10000;
+  animation: confettiFall linear forwards;
+}
